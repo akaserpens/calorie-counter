@@ -26,7 +26,7 @@ class Config:
 
     REGRESSION_LR = 1e-3
 
-    HIDDEN_DIM = 256
+    HIDDEN_DIM = 512
 
     EPOCHS = 10
     BATCH_SIZE = 32

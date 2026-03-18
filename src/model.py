@@ -14,8 +14,10 @@ class TextOnlyModel(nn.Module):
             nn.Linear(config.HIDDEN_DIM, config.HIDDEN_DIM // 2),   
             nn.LayerNorm(config.HIDDEN_DIM // 2),         
             nn.ReLU(),                           
-            nn.Dropout(0.15),                    
-            nn.Linear(config.HIDDEN_DIM // 2, 1) 
+            nn.Dropout(0.15),
+            nn.Linear(config.HIDDEN_DIM // 2, config.HIDDEN_DIM // 4),         
+            nn.ReLU(),                                               
+            nn.Linear(config.HIDDEN_DIM // 4, 1) 
         )
 
     def forward(self, input_ids, attention_mask, **kwargs):
@@ -41,8 +43,10 @@ class ImageOnlyModel(nn.Module):
             nn.Linear(config.HIDDEN_DIM, config.HIDDEN_DIM // 2),   
             nn.LayerNorm(config.HIDDEN_DIM // 2),         
             nn.ReLU(),                           
-            nn.Dropout(0.15),                    
-            nn.Linear(config.HIDDEN_DIM // 2, 1) 
+            nn.Dropout(0.15),
+            nn.Linear(config.HIDDEN_DIM // 2, config.HIDDEN_DIM // 4),         
+            nn.ReLU(),                                               
+            nn.Linear(config.HIDDEN_DIM // 4, 1) 
         )
 
     def forward(self, image, **kwargs):
@@ -63,18 +67,18 @@ class MultimodalModel(nn.Module):
             num_classes=0 
         )
         
-        self.text_proj = nn.Linear(self.text_model.config.hidden_size, config.HIDDEN_DIM)
-        self.img_proj = nn.Linear(self.image_model.num_features, config.HIDDEN_DIM)
+        self.text_proj = nn.Linear(self.text_model.config.hidden_size, config.HIDDEN_DIM // 2)
+        self.img_proj = nn.Linear(self.image_model.num_features, config.HIDDEN_DIM // 2)
 
 
         self.regression = nn.Sequential(
-            nn.Linear(config.HIDDEN_DIM * 2, config.HIDDEN_DIM),   
-            nn.LayerNorm(config.HIDDEN_DIM),         
+            nn.Linear(config.HIDDEN_DIM, config.HIDDEN_DIM // 2),   
+            nn.LayerNorm(config.HIDDEN_DIM // 2),         
             nn.ReLU(),                           
             nn.Dropout(0.15),
-            nn.Linear(config.HIDDEN_DIM, config.HIDDEN_DIM // 2),         
+            nn.Linear(config.HIDDEN_DIM // 2, config.HIDDEN_DIM // 4),         
             nn.ReLU(),                                               
-            nn.Linear(config.HIDDEN_DIM // 2, 1) 
+            nn.Linear(config.HIDDEN_DIM // 4, 1) 
         )
 
     def forward(self, input_ids, attention_mask, image, **kwargs):

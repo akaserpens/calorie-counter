@@ -47,6 +47,15 @@ class CalorieDataset(Dataset):
             'text': ', '.join(ingredients),
         }
     
+''' 
+Мне очень хотелось аугментации (transforms) тоже передавать в collate_fn,
+чтобы и текст, и картинка приводились в окончательный вид единообразно (в одном месте)
+Я понимаю, почему tokenizer лучше использовать в collate_fn,
+но не понимаю, почему трансформацию картинки нужно делать именно в датасете
+
+Куратор сказал, что это будет очень странно и так не делают, поэтому я тоже не стала.
+Но очень хотела.
+'''
 def collate_fn(batch, tokenizer):
     texts = [item['text'] for item in batch]
     images = torch.stack([item['img'] for item in batch])
